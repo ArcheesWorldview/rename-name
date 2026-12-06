@@ -1,0 +1,223 @@
+:root {
+  --bg: #0a0a0a;
+  --panel: #171110;
+  --panel2: #110d0c;
+  --text: #e8ded4;
+  --muted: #94857a;
+  --red: #ad3a10;
+  --orange: #a6440e;  
+  --pic: 80px; /* размер картинки модели, везде одинаковый */
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%; /* телефон не увеличивает текст сам */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--font);
+}
+
+a { color: var(--orange); text-decoration: none; }
+a:hover { color: #fff; background: var(--red); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* верхняя панель с выпадающим оглавлением */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--red);
+}
+.bar-in {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+.bar a.modrinth { color: #0a0a0a; font-weight: 600; padding: 2px 6px; }
+.bar a.modrinth:hover { background: #0a0a0a; color: var(--orange); }
+
+.menu { position: relative; }
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0a0a0a;
+  padding: 12px 0;
+  user-select: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: "  ▾"; }
+.menu[open] summary::after { content: "  ▴"; }
+
+.menu ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 280px;
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--panel);
+}
+.menu li a {
+  display: block;
+  padding: 8px 18px;
+  color: var(--text);
+}
+.menu li a:hover { background: var(--orange); color: #0a0a0a; }
+
+/* шапка */
+.top {
+  text-align: center;
+  padding: 44px 20px 24px;
+}
+.top h1 {
+  margin: 0 0 10px;
+  font: 700 38px/1.15 var(--font);
+  color: var(--orange);
+}
+.top p { margin: 0; color: var(--muted); }
+
+/* список по центру */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 20px 50px;
+}
+
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.searchbar input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--panel);
+  color: var(--text);
+  border: 0;
+  border-radius: 0;
+  font: 16px var(--font);
+}
+.searchbar input:focus { outline: 0; background: #241916; }
+.searchbar input::placeholder { color: var(--muted); }
+.count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+#check {
+  background: var(--panel);
+  padding: 10px 14px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: var(--orange);
+}
+
+/* группы и таблицы */
+.group { margin-bottom: 38px; }
+.group h3 {
+  margin: 0 0 8px;
+  text-align: center;
+  font: 600 20px/1.3 var(--font);
+  color: var(--orange);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+}
+th {
+  background: var(--red);
+  color: #0a0a0a;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+td {
+  padding: 8px 12px;
+  border: 0;
+  vertical-align: middle;
+}
+tbody tr:nth-child(odd) { background: var(--panel2); }
+tbody tr:nth-child(even) { background: var(--panel); }
+tbody tr:hover { background: #241916; }
+
+.c-pic { width: calc(var(--pic) + 24px); min-width: calc(var(--pic) + 24px); }
+.pic {
+  width: var(--pic);
+  height: var(--pic);
+  flex: none;
+  background: #140600;
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* пропорции не искажаются */
+  image-rendering: auto;    /* большие картинки уменьшаются плавно */
+}
+.pic img.px { image-rendering: pixelated; } /* маленькие увеличиваются без размытия */
+.pic.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f1613;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.nm {
+  font-weight: 600;
+  color: var(--orange);
+  margin-right: 8px;
+}
+.note { font-size: 13px; color: var(--muted); }
+.mc { font-size: 12px; color: var(--muted); }
+
+.copy {
+  background: #241916;
+  color: var(--muted);
+  border: 0;
+  border-radius: 0;
+  padding: 2px 8px;
+  font: 12px var(--font);
+  cursor: pointer;
+}
+.copy:hover { color: #0a0a0a; background: var(--orange); }
+
+.warn {
+  background: var(--panel);
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.bottom {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+

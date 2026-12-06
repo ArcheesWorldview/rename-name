@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archee's Worldview — список переименований</title>
+  <meta name="description" content="Какие предметы и под какими названиями нужно переименовывать в наковальне, чтобы получить модели из ресурспака Archee's Worldview.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <details class="menu" id="menu">
+      <summary>Оглавление</summary>
+      <ul id="toc-groups"></ul>
+    </details>
+    <a class="modrinth" href="https://modrinth.com/resourcepack/archees_worldview">Modrinth</a>
+  </div>
+</div>
+
+<header class="top">
+  <h1>Archee's Worldview</h1>
+  <p>Текстурпак для РП-сценариев и приватных серверов.<br>Названия, по которым в наковальне меняется модель предмета.</p>
+</header>
+
+<main class="main" id="list">
+
+  <div class="searchbar">
+    <input id="search" type="search" placeholder="Поиск: маска, меч, iron_ingot…" aria-label="Поиск по названию или предмету" autocomplete="off">
+    <span class="count">всего: <span id="counter">0</span></span>
+  </div>
+
+  <pre id="check" hidden></pre>
+  <noscript><p class="warn">Для таблицы нужен включённый JavaScript.</p></noscript>
+
+  <div id="groups"></div>
+  <p id="nothing" class="warn" hidden>Ничего не найдено.</p>
+
+</main>
+
+<footer class="bottom">
+  Справочник по ресурспаку Archee's Worldview.<br>
+  Создано при поддержке Ratooon Raccoon и Claude.<br>
+  Не является официальным сервисом Minecraft, Mojang или Microsoft.
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
