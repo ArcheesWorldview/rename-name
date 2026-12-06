@@ -8,6 +8,10 @@
   var total = 0;
   var problems = [];
 
+  function isNewFile(file) {
+    return typeof NEW_ITEMS !== "undefined" && NEW_ITEMS.indexOf(file) !== -1;
+  }
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -66,6 +70,10 @@
     var li = el("li");
     var a = el("a", null, g.title);
     a.href = "#" + g.id;
+    var groupHasNew = g.rows.some(function (r) {
+      return Array.isArray(r) && isNewFile(r[1]);
+    });
+    if (groupHasNew) a.appendChild(el("span", "new", "новое!"));
     li.appendChild(a);
     tocList.appendChild(li);
 
@@ -98,7 +106,8 @@
       var note = r[4] || "";
 
       var tr = el("tr");
-      tr.setAttribute("data-search", (name + " " + item + " " + mc + " " + note).toLowerCase());
+      var isNew = isNewFile(file);
+      tr.setAttribute("data-search", (name + " " + item + " " + mc + " " + note + (isNew ? " новое" : "")).toLowerCase());
 
       var td1 = el("td", "c-pic");
       td1.appendChild(makeImage(file, "Модель: " + name));
@@ -111,6 +120,7 @@
       btn.title = "Скопировать название";
       btn.addEventListener("click", function () { copyText(name, btn); });
       td2.appendChild(nm);
+      if (isNew) td2.appendChild(el("span", "new", "новое!"));
       td2.appendChild(btn);
       if (note) td2.appendChild(el("div", "note", note));
       tr.appendChild(td2);
