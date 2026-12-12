@@ -226,6 +226,32 @@ tbody tr:hover { background: #241916; }
 }
 .copy:hover { color: #0a0a0a; background: var(--orange); }
 
+/* список никнеймов для тотемов */
+.totems-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2px;
+}
+.totems-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--panel);
+}
+.totems-list li:hover { background: #241916; }
+.tn {
+  min-width: 0;
+  font-weight: 600;
+  color: var(--orange);
+  overflow-wrap: anywhere;
+}
+.totems-list .copy { flex: none; }
+
 .warn {
   background: var(--panel);
   padding: 10px 14px;
@@ -262,6 +288,8 @@ tbody tr:hover { background: #241916; }
   .c-name { grid-column: 2; align-self: end; }
   .c-item { grid-column: 2; align-self: start; margin-top: 2px; font-size: 14px; }
   .c-item div:first-child::before { content: "Предмет: "; color: var(--muted); }
+
+  .totems-list { grid-template-columns: 1fr; }
 }
 
 @media (hover: none) {

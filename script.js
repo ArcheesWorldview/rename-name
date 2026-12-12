@@ -8,6 +8,29 @@
   var total = 0;
   var problems = [];
 
+  // русский алфавит (е и ё учитываются правильно)
+  var collator = new Intl.Collator("ru", { sensitivity: "base", numeric: true });
+
+  function rowName(r) {
+    return Array.isArray(r) && typeof r[0] === "string" ? r[0] : "";
+  }
+
+  // строки группы по алфавиту; i — исходный номер строки в data.js (для сообщений об ошибках)
+  function sortedRows(g) {
+    return g.rows
+      .map(function (r, i) { return { r: r, i: i }; })
+      .sort(function (a, b) { return collator.compare(rowName(a.r), rowName(b.r)); });
+  }
+
+  // группы по алфавиту, «Другое» всегда в конце
+  function sortedGroups() {
+    return GROUPS.slice().sort(function (a, b) {
+      if (a.id === "other") return 1;
+      if (b.id === "other") return -1;
+      return collator.compare(a.title, b.title);
+    });
+  }
+
   function isNewFile(file) {
     return typeof NEW_ITEMS !== "undefined" && NEW_ITEMS.indexOf(file) !== -1;
   }
@@ -65,7 +88,7 @@
     checkBox.textContent = "Не хватает картинок (" + missing.length + "):\n" + missing.join("\n");
   }
 
-  GROUPS.forEach(function (g) {
+  sortedGroups().forEach(function (g) {
     // оглавление
     var li = el("li");
     var a = el("a", null, g.title);
@@ -92,7 +115,8 @@
     table.appendChild(head);
 
     var body = el("tbody");
-    g.rows.forEach(function (r, i) {
+    sortedRows(g).forEach(function (o) {
+      var r = o.r, i = o.i;
       if (!Array.isArray(r) || typeof r[0] !== "string") {
         problems.push("Группа «" + g.title + "», строка " + (i + 1) +
           " не прочиталась. Проверь запятую в конце строки " + i +
@@ -138,6 +162,29 @@
   });
 
   counter.textContent = total;
+
+  // никнеймы для тотемов: обычный список внизу страницы, у каждого кнопка «скопировать»
+  var totemSec = document.getElementById("totems");
+  var totemUl = document.getElementById("totem-list");
+  if (totemSec && totemUl && typeof TOTEMS !== "undefined" && TOTEMS.length) {
+    TOTEMS.forEach(function (nick) {
+      var li = el("li");
+      li.appendChild(el("span", "tn", nick));
+      var b = el("button", "copy", "скопировать");
+      b.type = "button";
+      b.title = "Скопировать ник";
+      b.addEventListener("click", function () { copyText(nick, b); });
+      li.appendChild(b);
+      totemUl.appendChild(li);
+    });
+    totemSec.hidden = false;
+
+    var tli = el("li");
+    var ta = el("a", null, "Никнеймы для тотемов");
+    ta.href = "#totems";
+    tli.appendChild(ta);
+    tocList.appendChild(tli);
+  }
 
   if (problems.length) {
     var box = el("pre", "warn", "Ошибки в data.js:\n" + problems.join("\n"));
