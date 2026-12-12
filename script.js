@@ -8,29 +8,6 @@
   var total = 0;
   var problems = [];
 
-  // русский алфавит (е и ё учитываются правильно)
-  var collator = new Intl.Collator("ru", { sensitivity: "base", numeric: true });
-
-  function rowName(r) {
-    return Array.isArray(r) && typeof r[0] === "string" ? r[0] : "";
-  }
-
-  // строки группы по алфавиту; i — исходный номер строки в data.js (для сообщений об ошибках)
-  function sortedRows(g) {
-    return g.rows
-      .map(function (r, i) { return { r: r, i: i }; })
-      .sort(function (a, b) { return collator.compare(rowName(a.r), rowName(b.r)); });
-  }
-
-  // группы по алфавиту, «Другое» всегда в конце
-  function sortedGroups() {
-    return GROUPS.slice().sort(function (a, b) {
-      if (a.id === "other") return 1;
-      if (b.id === "other") return -1;
-      return collator.compare(a.title, b.title);
-    });
-  }
-
   function isNewFile(file) {
     return typeof NEW_ITEMS !== "undefined" && NEW_ITEMS.indexOf(file) !== -1;
   }
@@ -88,7 +65,7 @@
     checkBox.textContent = "Не хватает картинок (" + missing.length + "):\n" + missing.join("\n");
   }
 
-  sortedGroups().forEach(function (g) {
+  GROUPS.forEach(function (g) {
     // оглавление
     var li = el("li");
     var a = el("a", null, g.title);
@@ -115,8 +92,7 @@
     table.appendChild(head);
 
     var body = el("tbody");
-    sortedRows(g).forEach(function (o) {
-      var r = o.r, i = o.i;
+    g.rows.forEach(function (r, i) {
       if (!Array.isArray(r) || typeof r[0] !== "string") {
         problems.push("Группа «" + g.title + "», строка " + (i + 1) +
           " не прочиталась. Проверь запятую в конце строки " + i +
